@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+{% load static %}
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Update Task</title>
+  <link rel="stylesheet" href="{% static 'todo/style.css' %}">
+</head>
+<body>
+  <div class="container">
+    <h2>Update Task</h2>
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <label for="id_task_name">Task Name:</label>
+      <input id="id_task_name" type="text" name="task_name" value="{{ todo.task_name }}" required>
+
+      <label for="id_task_description">Task Description:</label>
+      <input id="id_task_description" type="text" name="task_description" value="{{ todo.task_description }}" required>
+
+      <label for="id_task_assigned">Task Assigned To:</label>
+      <input id="id_task_assigned" type="text" name="task_assigned" value="{{ todo.task_assigned }}" required>
+
+      <div class="row">
+        <button class="btn" type="submit">Save</button>
+        <a class="back" href="/">Cancel</a>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

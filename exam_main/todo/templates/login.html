@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+{% load static %}
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login</title>
+  <link rel="stylesheet" href="{% static 'todo/style.css' %}">
+</head>
+<body>
+  <div class="container">
+    <h2>Login</h2>
+
+    {% if error %}
+      <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="post">
+      {% csrf_token %}
+
+      <label for="id_username">Username:</label>
+      <input id="id_username" type="text" name="username" required>
+
+      <label for="id_password">Password:</label>
+      <input id="id_password" type="password" name="password" required>
+
+      <div>
+        <button class="btn" type="submit">Login</button>
+        <a class="back" href="/">Back to tasks</a>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

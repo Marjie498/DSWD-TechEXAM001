@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+{% load static %}
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task List</title>
+  <link rel="stylesheet" href="{% static 'todo/style.css' %}">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Task List</h1>
+      <div class="actions">
+        {% if user.is_authenticated %}
+          <span class="secondary">Welcome, {{ user.username }}</span>
+          <a href="{% url 'logout' %}">Logout</a>
+          <a href="{% url 'add_task' %}">Add Task</a>
+        {% else %}
+          <a href="{% url 'add_task' %}" class="secondary">Add Task</a>
+          <a href="{% url 'login' %}">Login</a>
+          <a href="{% url 'register' %}">Register</a>
+        {% endif %}
+      </div>
+    </header>
+
+    <ul class="tasks">
+      {% for todo in todos %}
+      <li>
+        <div class="task-left">
+          <div class="task-name">{{ todo.task_name }}</div>
+          <div class="task-meta">{{ todo.task_description }} &middot; Assigned: {{ todo.task_assigned }}</div>
+        </div>
+        <div class="task-actions">
+          <a href="{% url 'task_detail' todo.id %}">View</a>
+          <a href="{% url 'update_task' todo.id %}">Edit</a>
+          <a href="{% url 'delete_task' todo.id %}">Delete</a>
+        </div>
+      </li>
+      {% empty %}
+      <li class="empty">No tasks yet. Add one with the <strong>Add Task</strong> button above.</li>
+      {% endfor %}
+    </ul>
+  </div>
+</body>
+</html>
+

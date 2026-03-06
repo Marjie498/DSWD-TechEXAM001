@@ -1,0 +1,41 @@
+/* Simple, lightweight styles for the todo app */
+:root{
+  --accent:#2563eb;
+  --muted:#6b7280;
+  --bg:#f8fafc;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+  color:#111;
+  background:var(--bg);
+  line-height:1.4;
+}
+.container{
+  max-width:880px;
+  margin:28px auto;
+  padding:18px;
+  background:#fff;
+  border-radius:10px;
+  box-shadow:0 6px 18px rgba(16,24,40,0.06);
+}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+header h1{font-size:20px;margin:0}
+.actions a{color:#fff;background:var(--accent);padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;margin-left:8px}
+.secondary{background:#e5e7eb;color:#111;padding:7px 10px;border-radius:8px}
+ul.tasks{list-style:none;padding:0;margin:8px 0}
+ul.tasks li{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:8px;border:1px solid #eef2f7;margin-bottom:8px}
+.task-left{display:flex;flex-direction:column}
+.task-name{font-weight:600}
+.task-meta{color:var(--muted);font-size:13px}
+.task-actions a{margin-left:8px;color:var(--accent);text-decoration:none;font-weight:600}
+.empty{color:var(--muted);padding:18px;text-align:center}
+/* Forms */
+label{display:block;font-size:14px;margin-top:10px;color:#374151}
+input[type=text],input[type=password]{width:100%;padding:10px;border-radius:8px;border:1px solid #e6edf3;margin-top:6px}
+.row{display:flex;gap:12px}
+.btn{display:inline-block;margin-top:14px;background:var(--accent);color:#fff;padding:10px 14px;border-radius:8px;text-decoration:none;border:none;font-weight:600}
+a.back{display:inline-block;margin-left:12px;color:var(--muted);text-decoration:none}
+.error{color:#b91c1c;margin-bottom:8px}
+@media(max-width:560px){.row{flex-direction:column}}
